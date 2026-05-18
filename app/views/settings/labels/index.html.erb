@@ -1,0 +1,19 @@
+<% content_for :title, "Labels" %>
+
+<h1 class="h4 fw-semibold mb-3">Labels</h1>
+
+<% if @labels.any? %>
+  <div id="labels-list" class="list-group">
+    <%= render partial: "label", collection: @labels, as: :label %>
+  </div>
+<% else %>
+  <div class="empty-state text-center py-5 text-body-secondary">
+    <p class="mb-0">You have no labels yet.</p>
+  </div>
+<% end %>
+
+<div id="label-modal-slot">
+  <% if @label && @affected_count %>
+    <%= render "confirm_destroy", label: @label, affected_count: @affected_count %>
+  <% end %>
+</div>

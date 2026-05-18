@@ -46,6 +46,20 @@
                           } %>
         </div>
 
+        <div class="mb-2 position-relative"
+             data-controller="label-input"
+             data-label-input-existing-labels-value="<%= current_user.labels_in_use.pluck(:name).to_json %>">
+          <%= f.label :label_list, "Labels (comma-separated)", class: "form-label small mb-1" %>
+          <div data-label-input-target="pills" class="mb-1"></div>
+          <%= f.text_field :label_list,
+                           value: note.label_list.join(","),
+                           class: "form-control form-control-sm",
+                           placeholder: "shopping, urgent",
+                           data: { "label-input-target": "hidden" } %>
+          <div data-label-input-target="suggestions"
+               class="dropdown-menu show w-100" hidden></div>
+        </div>
+
         <div class="d-flex justify-content-between align-items-center">
           <small class="text-body-secondary"
                  data-note-editor-target="status">Editing</small>

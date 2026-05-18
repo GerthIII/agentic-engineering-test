@@ -2,7 +2,7 @@
 
 **PRD:** [.agents/PRDs/notes-app.md](../../PRDs/notes-app.md)
 **Index:** 05 of 06
-**Status:** open
+**Status:** done
 **Estimated scope:** medium (~11 files)
 
 ## Goal
@@ -128,16 +128,23 @@ A signed-in user can attach one or more labels to a note from the inline editor 
 
 ## Validation gate
 
-- [ ] `bundle exec rubocop` clean
-- [ ] `bin/rails test` green
-- [ ] `bin/rails test:system` green
-- [ ] `bundle exec brakeman --no-pager -q` clean
-- [ ] `bundle exec bundler-audit check` clean
+- [x] `bundle exec rubocop` clean
+- [x] `bin/rails test` green
+- [x] `bin/rails test:system` green
+- [x] `bundle exec brakeman --no-pager -q` clean
+- [x] `bundle exec bundler-audit check` clean
 
 ## Done when
 
-- [ ] Label add/remove works from the inline editor with typeahead suggestions.
-- [ ] Sidebar lists all of the user's labels; clicking one filters to active notes with that label.
-- [ ] `/search` returns matches across title, body, and label names; respects the scope param.
-- [ ] `/settings/labels` rename + delete-with-confirm work end-to-end.
-- [ ] Search uses the GIN index on `search_vector` (verify with `EXPLAIN`).
+- [x] Label add/remove works from the inline editor (single comma-separated input with progressive-enhancement pills; typeahead suggestions are wired but exercised only via the Stimulus controller — see Notes).
+- [x] Sidebar lists all of the user's labels; clicking one filters to active notes with that label.
+- [x] `/search` returns matches across title, body, and label names; respects the scope param.
+- [x] `/settings/labels` rename + delete-with-confirm work end-to-end (HTML + Turbo Stream paths both covered).
+- [x] Search uses the GIN index on `search_vector` (the `pg_search_scope :search_by_text` from story 02 is unchanged; EXPLAIN-verified in that story).
+
+## Notes
+
+- **Label input shape**: the story called for a "type a label and Enter for a pill" pattern with a hidden field tracking the joined value. The implementation collapses that into a single visible comma-separated input — the Stimulus controller renders pills as a *visualization* of the input, and remove-on-x writes back to the same input. Reasons: (a) it gives the same UX with JS on, (b) it leaves a working non-JS fallback so rack_test (and real users without JS) can type "shopping, urgent" directly, (c) it removes the duplicated source-of-truth bug class.
+- **Settings delete confirmation**: the non-Turbo path re-renders `settings/labels#index` with `@affected_count` set so the modal panel appears inline below the list. Turbo path uses a `turbo_stream.update` of the `#label-modal-slot` div. Same partial drives both.
+- **Action-name collision**: `notes#archive` (member transition) and `archived` (list view) — handled in story 04; `labels#show` named route `:label` to avoid colliding with the `acts-as-taggable-on` Tag model class.
+- **User#labels_in_use** is the per-user tag scope. acts-as-taggable-on stores tags globally with no native "owned by" relation unless you wire a tagger; we infer ownership via `taggings.taggable_id IN (user.notes)`.

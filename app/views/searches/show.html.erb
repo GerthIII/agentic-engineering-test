@@ -1,0 +1,23 @@
+<% content_for :title, "Search" %>
+
+<h1 class="h5 fw-semibold mb-3">
+  <% if @q.present? %>
+    Results for &ldquo;<%= @q %>&rdquo; in <%= @scope %>
+  <% else %>
+    Search
+  <% end %>
+</h1>
+
+<% if @q.blank? %>
+  <div class="empty-state text-center py-5 text-body-secondary">
+    <p class="mb-0">Type a query in the search bar to find notes.</p>
+  </div>
+<% elsif @notes.any? %>
+  <div class="notes-grid">
+    <%= render partial: "notes/note", collection: @notes, as: :note %>
+  </div>
+<% else %>
+  <div class="empty-state text-center py-5 text-body-secondary">
+    <p class="mb-0">No notes match &ldquo;<%= @q %>&rdquo; in <%= @scope %>.</p>
+  </div>
+<% end %>

@@ -1,0 +1,22 @@
+<div class="card mt-3 border-danger" data-test-id="confirm-destroy">
+  <div class="card-body">
+    <h2 class="h6 fw-semibold">Delete &ldquo;<%= label.name %>&rdquo;?</h2>
+    <p class="text-body-secondary">
+      <%= affected_count %>
+      <%= "note".pluralize(affected_count) %>
+      will lose this label. The notes themselves stay.
+    </p>
+    <div class="d-flex gap-2">
+      <%= button_to "Yes, delete the label",
+                    settings_label_path(name: label.name, confirmed: 1),
+                    method: :delete,
+                    class: "btn btn-danger btn-sm",
+                    form: { class: "d-inline" } %>
+      <%= button_to "Cancel",
+                    settings_labels_path,
+                    method: :get,
+                    class: "btn btn-outline-secondary btn-sm",
+                    form: { class: "d-inline" } %>
+    </div>
+  </div>
+</div>

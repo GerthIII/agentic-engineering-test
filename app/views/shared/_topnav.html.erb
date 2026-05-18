@@ -8,10 +8,14 @@
 
     <%= link_to "Quill", root_path, class: "navbar-brand fw-semibold ms-2 ms-md-0" %>
 
-    <form class="d-none d-md-flex flex-grow-1 mx-3" role="search" action="#" method="get">
-      <input type="search" class="form-control" placeholder="Search notes"
-             aria-label="Search notes" disabled>
-    </form>
+    <%= form_with url: search_path, method: :get, local: true,
+                  class: "d-none d-md-flex flex-grow-1 mx-3 gap-2", role: "search" do %>
+      <input type="search" name="q" value="<%= params[:q] %>"
+             class="form-control" placeholder="Search notes"
+             aria-label="Search notes">
+      <input type="hidden" name="scope" value="<%= current_search_scope %>">
+      <button type="submit" class="btn btn-outline-secondary btn-sm">Search</button>
+    <% end %>
 
     <div class="dropdown ms-auto">
       <button class="btn btn-link nav-link p-0" type="button"

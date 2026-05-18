@@ -1,0 +1,17 @@
+<div id="<%= label_row_id(label) %>"
+     class="list-group-item d-flex align-items-center justify-content-between">
+  <%= form_with url: settings_label_path(name: label.name),
+                method: :patch,
+                class: "d-flex flex-grow-1 me-2 gap-2",
+                local: true do %>
+    <input type="text" name="tag[name]" value="<%= label.name %>"
+           class="form-control form-control-sm">
+    <button type="submit" class="btn btn-outline-primary btn-sm">Rename</button>
+  <% end %>
+
+  <%= button_to "Delete",
+                settings_label_path(name: label.name),
+                method: :delete,
+                class: "btn btn-outline-danger btn-sm",
+                form: { class: "d-inline" } %>
+</div>

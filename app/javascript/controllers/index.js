@@ -7,6 +7,9 @@ import { application } from "./application"
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
+import LabelInputController from "./label_input_controller"
+application.register("label-input", LabelInputController)
+
 import MarkdownToolbarController from "./markdown_toolbar_controller"
 application.register("markdown-toolbar", MarkdownToolbarController)
 

@@ -1,0 +1,9 @@
+<% if @error %>
+  <%= turbo_stream.update "label-modal-slot" do %>
+    <div class="alert alert-danger mt-3"><%= @error %></div>
+  <% end %>
+<% else %>
+  <%= turbo_stream.replace label_row_id(@label),
+        partial: "settings/labels/label",
+        locals: { label: @label } %>
+<% end %>

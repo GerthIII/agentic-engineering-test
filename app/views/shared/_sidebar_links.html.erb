@@ -15,8 +15,27 @@
     <% end %>
   </ul>
 
-  <h3 class="app-sidebar-heading text-uppercase text-body-secondary small mt-4 mb-2">
-    Labels
-  </h3>
-  <p class="text-body-secondary small mb-0">No labels yet.</p>
+  <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+    <h3 class="app-sidebar-heading text-uppercase text-body-secondary small mb-0">
+      Labels
+    </h3>
+    <%= link_to "Manage", settings_labels_path,
+                class: "small text-body-secondary text-decoration-none" %>
+  </div>
+
+  <% labels = current_user.labels_in_use %>
+  <% if labels.any? %>
+    <ul class="nav flex-column">
+      <% labels.each do |tag| %>
+        <% path = label_path(name: tag.name) %>
+        <li class="nav-item">
+          <%= link_to tag.name, path,
+                      class: "nav-link py-1 #{'active' if current_page?(path)}",
+                      aria: { current: ("page" if current_page?(path)) } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-body-secondary small mb-0">No labels yet.</p>
+  <% end %>
 </nav>

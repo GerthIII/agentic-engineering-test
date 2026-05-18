@@ -113,7 +113,7 @@ class NotesController < ApplicationController
   end
 
   def note_params
-    params.require(:note).permit(:title, :body)
+    params.require(:note).permit(:title, :body, :label_list)
   end
 
   def respond_with_remove

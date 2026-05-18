@@ -20,6 +20,14 @@ Rails.application.routes.draw do
   get    "/trash"   => "notes#trashed",  as: :trash
   delete "/trash"   => "notes#empty_trash", as: :empty_trash
 
+  get "/labels/:name", to: "labels#show", as: :label, constraints: { name: %r{[^/]+} }
+  get "/search",       to: "searches#show", as: :search
+
+  namespace :settings do
+    resources :labels, only: %i[index update destroy], param: :name,
+              constraints: { name: %r{[^/]+} }
+  end
+
   get "/sign_up" => "registrations#new", as: :sign_up
   get "/sign_in" => "sessions#new", as: :sign_in
 
