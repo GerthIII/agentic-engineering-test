@@ -1,0 +1,44 @@
+glen_grocery:
+  user: glen
+  title: Grocery list
+  body: "milk, eggs, sourdough"
+  created_at: <%= 3.days.ago.to_fs(:db) %>
+  updated_at: <%= 3.days.ago.to_fs(:db) %>
+
+glen_recipe_pinned:
+  user: glen
+  title: Sunday recipe
+  body: "Whisk the eggs, then fold in flour."
+  pinned_at: <%= 1.hour.ago.to_fs(:db) %>
+  created_at: <%= 2.days.ago.to_fs(:db) %>
+  updated_at: <%= 1.hour.ago.to_fs(:db) %>
+
+glen_old_meeting_archived:
+  user: glen
+  title: Q1 standup notes
+  body: "All hands sync, action items."
+  archived_at: <%= 5.days.ago.to_fs(:db) %>
+  created_at: <%= 10.days.ago.to_fs(:db) %>
+  updated_at: <%= 5.days.ago.to_fs(:db) %>
+
+glen_trashed_draft:
+  user: glen
+  title: Draft to discard
+  body: "Won't keep this one."
+  deleted_at: <%= 1.day.ago.to_fs(:db) %>
+  created_at: <%= 4.days.ago.to_fs(:db) %>
+  updated_at: <%= 1.day.ago.to_fs(:db) %>
+
+glen_body_only:
+  user: glen
+  title: ""
+  body: "Just a stray thought I jotted down."
+  created_at: <%= 2.hours.ago.to_fs(:db) %>
+  updated_at: <%= 2.hours.ago.to_fs(:db) %>
+
+mira_secret:
+  user: mira
+  title: Mira's project plan
+  body: "Belongs to a different user."
+  created_at: <%= 6.hours.ago.to_fs(:db) %>
+  updated_at: <%= 6.hours.ago.to_fs(:db) %>

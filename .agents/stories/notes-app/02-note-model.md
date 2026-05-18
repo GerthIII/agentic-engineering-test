@@ -2,7 +2,7 @@
 
 **PRD:** [.agents/PRDs/notes-app.md](../../PRDs/notes-app.md)
 **Index:** 02 of 06
-**Status:** open
+**Status:** done
 **Estimated scope:** small (5 files; one new migration + the taggable migrations)
 
 ## Goal
@@ -99,15 +99,21 @@ This story is pure ActiveRecord. The schema-format flip happened in story 01, so
 
 ## Validation gate
 
-- [ ] `bundle exec rubocop` clean
-- [ ] `bin/rails test` green
-- [ ] `bundle exec brakeman --no-pager -q` clean
-- [ ] `bundle exec bundler-audit check` clean
+- [x] `bundle exec rubocop` clean
+- [x] `bin/rails test` green
+- [x] `bundle exec brakeman --no-pager -q` clean
+- [x] `bundle exec bundler-audit check` clean
 
 ## Done when
 
-- [ ] `bin/rails db:migrate` runs and `bin/rails db:rollback STEP=5` cleanly reverses (5 = note + 4 taggable migrations).
-- [ ] `Note.create!(user: u, title: "hi")` succeeds; `Note.create(user: u)` returns invalid.
-- [ ] `Note.search_by_text("…")` returns matches via the GIN index (verify with `EXPLAIN` in the console; should use `notes_search_vector_idx`).
-- [ ] All model tests pass.
-- [ ] `db/structure.sql` includes the generated `search_vector` column and its GIN index.
+- [x] `bin/rails db:migrate` runs and `bin/rails db:rollback STEP=8` cleanly reverses (8 = note + 7 taggable migrations; current taggable engine ships seven).
+- [x] `Note.create!(user: u, title: "hi")` succeeds; `Note.create(user: u)` returns invalid.
+- [x] `Note.search_by_text("…")` returns matches via the GIN index (`EXPLAIN` shows `Bitmap Index Scan on index_notes_on_search_vector`).
+- [x] All model tests pass.
+- [x] `db/structure.sql` includes the generated `search_vector` column and its GIN index.
+
+## Notes
+
+- `pg_search_scope` needed `dictionary: "english"` to match the column's generated `to_tsvector('english', …)` — without it pg_search defaulted to `simple` and the stemmed tokens didn't match.
+- The taggable engine ships **seven** migrations (not four as the story estimated); `db:rollback STEP=8` reverses the full slice cleanly.
+- The `Note` generator emitted a fixture file; we replaced it with our own (`--no-fixture`) so labels and timestamps can be set explicitly.

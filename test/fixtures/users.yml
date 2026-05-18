@@ -7,3 +7,11 @@ one:
 two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
+
+glen:
+  email_address: glen@example.com
+  password_digest: <%= password_digest %>
+
+mira:
+  email_address: mira@example.com
+  password_digest: <%= password_digest %>
