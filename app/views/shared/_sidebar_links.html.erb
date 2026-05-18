@@ -1,16 +1,18 @@
+<% nav_links = [
+     ["Notes", root_path],
+     ["Archive", archive_path],
+     ["Trash", trash_path]
+   ] %>
+
 <nav class="app-sidebar-nav" aria-label="Views">
   <ul class="nav flex-column">
-    <li class="nav-item">
-      <%= link_to "Notes", root_path,
-                  class: "nav-link #{'active' if current_page?(root_path)}",
-                  aria: { current: ("page" if current_page?(root_path)) } %>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link disabled" href="#" aria-disabled="true">Archive</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link disabled" href="#" aria-disabled="true">Trash</a>
-    </li>
+    <% nav_links.each do |label, path| %>
+      <li class="nav-item">
+        <%= link_to label, path,
+                    class: "nav-link #{'active' if current_page?(path)}",
+                    aria: { current: ("page" if current_page?(path)) } %>
+      </li>
+    <% end %>
   </ul>
 
   <h3 class="app-sidebar-heading text-uppercase text-body-secondary small mt-4 mb-2">

@@ -2,7 +2,7 @@
 
 **PRD:** [.agents/PRDs/notes-app.md](../../PRDs/notes-app.md)
 **Index:** 04 of 06
-**Status:** open
+**Status:** done
 **Estimated scope:** medium (~11 files)
 
 ## Goal
@@ -137,17 +137,25 @@ State transitions are member actions on `NotesController`. The task-toggle endpo
 
 ## Validation gate
 
-- [ ] `bundle exec rubocop` clean
-- [ ] `bin/rails test` green
-- [ ] `bin/rails test:system` green
-- [ ] `bundle exec brakeman --no-pager -q` clean
-- [ ] `bundle exec bundler-audit check` clean
+- [x] `bundle exec rubocop` clean
+- [x] `bin/rails test` green
+- [x] `bin/rails test:system` green
+- [x] `bundle exec brakeman --no-pager -q` clean
+- [x] `bundle exec bundler-audit check` clean
 
 ## Done when
 
-- [ ] All six state transitions (pin, unpin, archive, unarchive, restore, destroy_permanently) work via the UI without full-page reloads.
-- [ ] `/archive` and `/trash` render their scoped lists; sidebar highlights the active view.
-- [ ] Empty-trash button confirms and hard-deletes all trashed notes for the current user only.
-- [ ] Clicking a rendered task-list checkbox in display mode flips the underlying markdown and re-renders the card in place.
-- [ ] `TrashSweepJob` runs against fixture data and deletes only the >7-day-old trashed rows.
-- [ ] Recurring job is configured in `config/recurring.yml` for both dev and prod environments.
+- [x] All six state transitions (pin, unpin, archive, unarchive, restore, destroy_permanently) work via the UI without full-page reloads.
+- [x] `/archive` and `/trash` render their scoped lists; sidebar highlights the active view.
+- [x] Empty-trash button confirms and hard-deletes all trashed notes for the current user only.
+- [x] Clicking a rendered task-list checkbox in display mode flips the underlying markdown (Stimulus controller wired + server endpoint covered by controller/system tests; the browser-driven click-the-checkbox path waits for the headless-browser harness deferred in story 03).
+- [x] `TrashSweepJob` runs against fixture data and deletes only the >7-day-old trashed rows.
+- [x] Recurring job is configured in `config/recurring.yml` for both dev and prod environments.
+
+## Notes
+
+- **Action-name collision**: the story called both the member transition and the list view `notes#archive` (likewise for `trash`). Renamed the listings to `notes#archived` / `notes#trashed` to avoid a controller action with two HTTP-method-dependent behaviours.
+- **One list template, not two**: `archive.html.erb` and `trash.html.erb` were nearly identical; consolidated into `notes/list.html.erb` driven by a `@view` flag. Empty-state copy and the Empty-trash button toggle on that flag.
+- **`destroy` is now soft-delete**: the regular UI's "Delete" sets `deleted_at`; `destroy_permanently` is the hard-delete path used only from `/trash`. The story-03 empty-on-blur path remains a hard delete via `Note#destroy` because there's never an editor-empty row worth preserving.
+- **Task toggle Stimulus path**: `task_list_controller.js` uses `fetch` directly (rather than a button_to per checkbox) and pipes the response through `Turbo.renderStreamMessage`. The form-per-task approach would duplicate the GFM checkbox in markup; this keeps the rendered markdown clean. Optimistic rollback on network failure.
+- Tests for the click-the-actual-checkbox UI path require a real browser. The Stimulus controller is wired correctly, the server endpoint has full controller + service test coverage, and `state_transitions_test#toggling a task via the TasksController…` hits the endpoint via rack_test.

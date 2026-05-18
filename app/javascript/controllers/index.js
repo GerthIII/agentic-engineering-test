@@ -12,3 +12,6 @@ application.register("markdown-toolbar", MarkdownToolbarController)
 
 import NoteEditorController from "./note_editor_controller"
 application.register("note-editor", NoteEditorController)
+
+import TaskListController from "./task_list_controller"
+application.register("task-list", TaskListController)

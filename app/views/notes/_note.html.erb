@@ -1,17 +1,66 @@
+<% variant ||= :active %>
+
 <%= turbo_frame_tag note do %>
   <article class="note-card card mb-3 shadow-sm" data-test-id="note-card">
-    <%= link_to edit_note_path(note),
-                class: "stretched-link text-reset text-decoration-none",
-                aria: { label: "Edit note" } do %>
-      <span class="visually-hidden">Edit</span>
-    <% end %>
     <div class="card-body">
+      <% if variant == :active %>
+        <%= link_to edit_note_path(note),
+                    class: "stretched-link text-reset text-decoration-none",
+                    aria: { label: "Edit note" } do %>
+          <span class="visually-hidden">Edit</span>
+        <% end %>
+      <% end %>
+
       <% if note.title.present? %>
         <h2 class="h6 fw-semibold mb-2 note-title"><%= note.title %></h2>
       <% end %>
+
       <% if note.body.present? %>
-        <%= MarkdownRenderer.call(note.body) %>
+        <div data-controller="task-list"
+             data-task-list-note-id-value="<%= note.id %>">
+          <%= MarkdownRenderer.call(note.body) %>
+        </div>
       <% end %>
+
+      <div class="note-actions mt-2 d-flex flex-wrap gap-1" data-position="relative">
+        <% case variant %>
+        <% when :active %>
+          <%= button_to (note.pinned? ? "Unpin" : "Pin"),
+                        note.pinned? ? unpin_note_path(note) : pin_note_path(note),
+                        method: :post,
+                        class: "btn btn-link btn-sm p-0 me-2",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+          <%= button_to "Archive", archive_note_path(note),
+                        method: :post,
+                        class: "btn btn-link btn-sm p-0 me-2",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+          <%= button_to "Delete", note,
+                        method: :delete,
+                        class: "btn btn-link btn-sm p-0 text-danger",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+        <% when :archive %>
+          <%= button_to "Unarchive", unarchive_note_path(note),
+                        method: :post,
+                        class: "btn btn-link btn-sm p-0 me-2",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+          <%= button_to "Delete", note,
+                        method: :delete,
+                        class: "btn btn-link btn-sm p-0 text-danger",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+        <% when :trash %>
+          <%= button_to "Restore", restore_note_path(note),
+                        method: :post,
+                        class: "btn btn-link btn-sm p-0 me-2",
+                        form: { class: "d-inline", data: { turbo_frame: "_top" } } %>
+          <%= button_to "Delete forever", destroy_permanently_note_path(note),
+                        method: :delete,
+                        class: "btn btn-link btn-sm p-0 text-danger",
+                        form: {
+                          class: "d-inline",
+                          data: { turbo_frame: "_top", turbo_confirm: "Permanently delete this note?" }
+                        } %>
+        <% end %>
+      </div>
     </div>
   </article>
 <% end %>

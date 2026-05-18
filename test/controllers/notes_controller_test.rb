@@ -86,13 +86,90 @@ class NotesControllerTest < ActionDispatch::IntegrationTest
     assert_equal original_body, other.reload.body
   end
 
-  test "DELETE /notes/:id returns a remove turbo_stream" do
+  test "DELETE /notes/:id soft-deletes and returns a remove turbo_stream" do
     note = notes(:glen_grocery)
-    assert_difference -> { Note.count }, -1 do
+    assert_no_difference -> { Note.count } do
       delete note_path(note),
              headers: { "Accept" => "text/vnd.turbo-stream.html" }
     end
     assert_response :success
+    assert_not_nil note.reload.deleted_at
     assert_match %r{<turbo-stream action="remove" target="#{ActionView::RecordIdentifier.dom_id(note)}">}, response.body
+  end
+
+  test "POST /notes/:id/pin sets pinned_at and returns move streams" do
+    note = notes(:glen_grocery)
+    post pin_note_path(note), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :success
+    assert_not_nil note.reload.pinned_at
+    assert_match %r{<turbo-stream action="remove"}, response.body
+    assert_match %r{<turbo-stream action="prepend" target="pinned-notes">}, response.body
+  end
+
+  test "POST /notes/:id/unpin clears pinned_at" do
+    note = notes(:glen_recipe_pinned)
+    post unpin_note_path(note), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :success
+    assert_nil note.reload.pinned_at
+    assert_match %r{<turbo-stream action="prepend" target="unpinned-notes">}, response.body
+  end
+
+  test "POST /notes/:id/archive sets archived_at and returns remove stream" do
+    note = notes(:glen_grocery)
+    post archive_note_path(note), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :success
+    assert_not_nil note.reload.archived_at
+    assert_match %r{<turbo-stream action="remove" target="#{ActionView::RecordIdentifier.dom_id(note)}">}, response.body
+  end
+
+  test "POST /notes/:id/unarchive clears archived_at" do
+    note = notes(:glen_old_meeting_archived)
+    post unarchive_note_path(note), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :success
+    assert_nil note.reload.archived_at
+  end
+
+  test "POST /notes/:id/restore clears deleted_at" do
+    note = notes(:glen_trashed_draft)
+    post restore_note_path(note), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    assert_response :success
+    assert_nil note.reload.deleted_at
+  end
+
+  test "DELETE /notes/:id/destroy_permanently hard-deletes" do
+    note = notes(:glen_trashed_draft)
+    assert_difference -> { Note.count }, -1 do
+      delete destroy_permanently_note_path(note),
+             headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    end
+    assert_response :success
+  end
+
+  test "GET /archive shows only archived notes for current_user" do
+    get archive_path
+    assert_response :success
+    assert_select "h1", text: "Archive"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(notes(:glen_old_meeting_archived))}"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(notes(:glen_grocery))}", false
+  end
+
+  test "GET /trash shows only trashed notes for current_user" do
+    get trash_path
+    assert_response :success
+    assert_select "h1", text: "Trash"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(notes(:glen_trashed_draft))}"
+    assert_select "##{ActionView::RecordIdentifier.dom_id(notes(:glen_grocery))}", false
+  end
+
+  test "DELETE /trash empties trashed notes for current_user only" do
+    other_user_trashed = users(:mira).notes.create!(
+      title: "mira trashed", body: "x", deleted_at: 1.day.ago
+    )
+
+    assert_difference -> { @user.notes.trashed.count }, -1 do
+      delete empty_trash_path
+    end
+    assert_redirected_to trash_path
+    assert Note.exists?(other_user_trashed.id)
   end
 end

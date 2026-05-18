@@ -2,7 +2,23 @@ Rails.application.routes.draw do
   resource :session
   resources :passwords, param: :token
   resource :registration, only: %i[new create]
-  resources :notes, only: %i[index create edit update destroy]
+  resources :notes, only: %i[index create edit update destroy] do
+    member do
+      post :pin
+      post :unpin
+      post :archive
+      post :unarchive
+      post :restore
+      delete :destroy_permanently
+    end
+    scope module: :notes do
+      resources :tasks, only: :update
+    end
+  end
+
+  get    "/archive" => "notes#archived", as: :archive
+  get    "/trash"   => "notes#trashed",  as: :trash
+  delete "/trash"   => "notes#empty_trash", as: :empty_trash
 
   get "/sign_up" => "registrations#new", as: :sign_up
   get "/sign_in" => "sessions#new", as: :sign_in

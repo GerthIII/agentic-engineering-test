@@ -1,0 +1,32 @@
+<% page_title = @view == :archive ? "Archive" : "Trash" %>
+<% content_for :title, page_title %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 fw-semibold mb-0"><%= page_title %></h1>
+  <% if @view == :trash && @notes.any? %>
+    <%= button_to "Empty trash", empty_trash_path,
+                  method: :delete,
+                  class: "btn btn-outline-danger btn-sm",
+                  form: {
+                    data: {
+                      turbo_confirm: "Permanently delete all #{@notes.size} note(s) in trash? This cannot be undone."
+                    }
+                  } %>
+  <% end %>
+</div>
+
+<% if @notes.any? %>
+  <div class="notes-grid">
+    <%= render partial: "note", collection: @notes, as: :note, locals: { variant: @view } %>
+  </div>
+<% else %>
+  <div class="empty-state text-center py-5 text-body-secondary">
+    <p class="mb-0">
+      <% if @view == :archive %>
+        No archived notes.
+      <% else %>
+        Trash is empty.
+      <% end %>
+    </p>
+  </div>
+<% end %>
