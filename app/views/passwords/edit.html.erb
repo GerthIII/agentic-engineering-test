@@ -1,0 +1,24 @@
+<% content_for :title, "Set new password" %>
+
+<div class="auth-card card shadow-sm mx-auto" style="max-width: 28rem;">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-3 fw-semibold text-center">Set a new password</h1>
+
+    <%= form_with url: password_path(params[:token]), method: :put, local: true do |f| %>
+      <div class="mb-3">
+        <%= f.label :password, "New password", class: "form-label" %>
+        <%= f.password_field :password, required: true, autocomplete: "new-password",
+                             maxlength: 72, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password_confirmation, "Confirm new password", class: "form-label" %>
+        <%= f.password_field :password_confirmation, required: true,
+                             autocomplete: "new-password", maxlength: 72,
+                             class: "form-control" %>
+      </div>
+
+      <%= f.submit "Save", class: "btn btn-primary w-100" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<% content_for :title, "Sign up" %>
+
+<div class="auth-card card shadow-sm mx-auto" style="max-width: 28rem;">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-3 fw-semibold text-center">Create your account</h1>
+    <p class="text-body-secondary text-center mb-4">Sign up to start writing notes.</p>
+
+    <%= form_with model: @user, url: registration_path, local: true do |f| %>
+      <% if @user.errors.any? %>
+        <div class="alert alert-danger" role="alert">
+          <ul class="mb-0">
+            <% @user.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :email_address, "Email", class: "form-label" %>
+        <%= f.email_field :email_address, required: true, autofocus: true,
+                          autocomplete: "email", class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password, class: "form-label" %>
+        <%= f.password_field :password, required: true, autocomplete: "new-password",
+                             class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password_confirmation, "Confirm password", class: "form-label" %>
+        <%= f.password_field :password_confirmation, required: true,
+                             autocomplete: "new-password", class: "form-control" %>
+      </div>
+
+      <%= f.submit "Sign up", class: "btn btn-primary w-100" %>
+    <% end %>
+
+    <p class="text-center text-body-secondary mt-3 mb-0">
+      Already have an account? <%= link_to "Sign in", sign_in_path %>
+    </p>
+  </div>
+</div>

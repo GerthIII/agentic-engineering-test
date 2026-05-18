@@ -18,6 +18,8 @@ AllCops:
     - 'support/**/*'
     - 'tmp/**/*'
     - 'test/**/*'
+    - 'devise.rb'
+    - 'minimal.rb'
 
 Style/ConditionalAssignment:
   Enabled: false

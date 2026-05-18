@@ -1,0 +1,31 @@
+<% content_for :title, "Sign in" %>
+
+<div class="auth-card card shadow-sm mx-auto" style="max-width: 28rem;">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-3 fw-semibold text-center">Sign in</h1>
+    <p class="text-body-secondary text-center mb-4">Welcome back.</p>
+
+    <%= form_with url: session_path, local: true do |f| %>
+      <div class="mb-3">
+        <%= f.label :email_address, "Email", class: "form-label" %>
+        <%= f.email_field :email_address, required: true, autofocus: true,
+                          autocomplete: "username",
+                          value: params[:email_address],
+                          class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :password, class: "form-label" %>
+        <%= f.password_field :password, required: true, autocomplete: "current-password",
+                             maxlength: 72, class: "form-control" %>
+      </div>
+
+      <%= f.submit "Sign in", class: "btn btn-primary w-100" %>
+    <% end %>
+
+    <div class="d-flex justify-content-between mt-3">
+      <%= link_to "Forgot password?", new_password_path, class: "small" %>
+      <%= link_to "Sign up", sign_up_path, class: "small" %>
+    </div>
+  </div>
+</div>

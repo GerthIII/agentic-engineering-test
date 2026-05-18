@@ -1,0 +1,15 @@
+<aside class="app-sidebar d-none d-md-flex flex-column border-end" aria-label="Sidebar">
+  <%= render "shared/sidebar_links" %>
+</aside>
+
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1"
+     id="app-sidebar-offcanvas" aria-labelledby="app-sidebar-offcanvas-label">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title h6 mb-0" id="app-sidebar-offcanvas-label">Quill</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+            aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <%= render "shared/sidebar_links" %>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-md app-topnav border-bottom" aria-label="Primary">
+  <div class="container-fluid">
+    <button class="navbar-toggler d-md-none" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#app-sidebar-offcanvas"
+            aria-controls="app-sidebar-offcanvas" aria-label="Open sidebar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <%= link_to "Quill", root_path, class: "navbar-brand fw-semibold ms-2 ms-md-0" %>
+
+    <form class="d-none d-md-flex flex-grow-1 mx-3" role="search" action="#" method="get">
+      <input type="search" class="form-control" placeholder="Search notes"
+             aria-label="Search notes" disabled>
+    </form>
+
+    <div class="dropdown ms-auto">
+      <button class="btn btn-link nav-link p-0" type="button"
+              data-bs-toggle="dropdown" aria-expanded="false"
+              aria-label="Account menu">
+        <span class="account-bubble" aria-hidden="true">
+          <%= current_user&.email_address.to_s.first.to_s.upcase.presence || "?" %>
+        </span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <% if current_user %>
+          <li class="dropdown-header text-truncate" style="max-width: 16rem;">
+            <%= current_user.email_address %>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+        <% end %>
+        <li>
+          <%= button_to "Sign out", session_path, method: :delete,
+                        class: "dropdown-item",
+                        form: { data: { turbo_confirm: nil } } %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

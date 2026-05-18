@@ -1,0 +1,20 @@
+<nav class="app-sidebar-nav" aria-label="Views">
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <%= link_to "Notes", root_path,
+                  class: "nav-link #{'active' if current_page?(root_path)}",
+                  aria: { current: ("page" if current_page?(root_path)) } %>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" href="#" aria-disabled="true">Archive</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link disabled" href="#" aria-disabled="true">Trash</a>
+    </li>
+  </ul>
+
+  <h3 class="app-sidebar-heading text-uppercase text-body-secondary small mt-4 mb-2">
+    Labels
+  </h3>
+  <p class="text-body-secondary small mb-0">No labels yet.</p>
+</nav>

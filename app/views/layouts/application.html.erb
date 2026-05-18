@@ -1,29 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-bs-theme="<%= cookies[:theme].presence || 'auto' %>">
   <head>
-    <title><%= content_for(:title) || "Agentic Rails Template" %></title>
+    <title><%= content_for(:title) || "Quill" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Agentic Rails Template">
+    <meta name="application-name" content="Quill">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <%# FOUC guard: re-apply theme cookie before any stylesheet loads, so a
+        cached page where the cookie was set after render still themes correctly. %>
+    <script>
+      (function () {
+        var m = document.cookie.match(/(?:^|; )theme=([^;]+)/);
+        var t = m ? decodeURIComponent(m[1]) : "auto";
+        document.documentElement.setAttribute("data-bs-theme", t);
+      })();
+    </script>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="app-body">
+    <% if authenticated? %>
+      <%= render "shared/topnav" %>
+      <div class="app-shell">
+        <%= render "shared/sidebar" %>
+        <main class="app-main" role="main">
+          <%= render "shared/flash" %>
+          <%= yield %>
+        </main>
+      </div>
+    <% else %>
+      <main class="auth-main" role="main">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+    <% end %>
   </body>
 </html>
