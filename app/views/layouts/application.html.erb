@@ -1,5 +1,10 @@
+<% resolved_theme = current_user&.theme.presence || cookies[:theme].presence || "auto" %>
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="<%= cookies[:theme].presence || 'auto' %>">
+<html lang="en"
+      data-bs-theme="<%= resolved_theme %>"
+      data-controller="theme"
+      data-theme-name-value="<%= resolved_theme %>"
+      data-action="turbo:load@window->theme#applyTheme">
   <head>
     <title><%= content_for(:title) || "Quill" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">

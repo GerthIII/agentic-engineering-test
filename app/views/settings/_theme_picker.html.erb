@@ -1,0 +1,28 @@
+<% presets = [
+     ["auto",   "Auto",   "Follow your OS"],
+     ["light",  "Light",  "Default Bootstrap light"],
+     ["dark",   "Dark",   "Default Bootstrap dark"],
+     ["sepia",  "Sepia",  "Warm paper tones"],
+     ["ocean",  "Ocean",  "Deep blue night"],
+     ["forest", "Forest", "Mossy green calm"],
+     ["rose",   "Rose",   "Soft pink dusk"]
+   ] %>
+
+<div class="theme-picker row row-cols-2 row-cols-md-3 g-2" role="radiogroup" aria-label="Theme">
+  <% presets.each do |slug, label, hint| %>
+    <% selected = (slug == current_theme) %>
+    <div class="col">
+      <%= form_with url: theme_settings_path, method: :patch, class: "h-100" do |f| %>
+        <%= f.hidden_field :theme, value: slug %>
+        <button type="submit"
+                class="theme-swatch w-100 h-100 text-start <%= 'theme-swatch--selected' if selected %>"
+                data-theme-preview="<%= slug %>"
+                role="radio"
+                aria-checked="<%= selected %>">
+          <span class="theme-swatch__name fw-semibold d-block"><%= label %></span>
+          <span class="theme-swatch__hint small text-body-secondary"><%= hint %></span>
+        </button>
+      <% end %>
+    </div>
+  <% end %>
+</div>

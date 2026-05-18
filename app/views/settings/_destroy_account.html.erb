@@ -1,0 +1,13 @@
+<%= form_with url: destroy_account_settings_path, method: :delete, local: true,
+              data: { turbo_confirm: "This deletes everything. Are you sure?" } do |f| %>
+  <div class="mb-3">
+    <%= f.label :confirm_email, "Type your email to confirm", class: "form-label" %>
+    <%= f.email_field :confirm_email,
+                      autocomplete: "off",
+                      placeholder: current_user.email_address,
+                      class: "form-control",
+                      required: true %>
+  </div>
+
+  <%= f.submit "Delete my account", class: "btn btn-danger" %>
+<% end %>

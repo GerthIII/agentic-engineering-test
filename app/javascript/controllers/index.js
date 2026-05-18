@@ -18,3 +18,6 @@ application.register("note-editor", NoteEditorController)
 
 import TaskListController from "./task_list_controller"
 application.register("task-list", TaskListController)
+
+import ThemeController from "./theme_controller"
+application.register("theme", ThemeController)

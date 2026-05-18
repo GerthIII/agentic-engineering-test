@@ -30,8 +30,20 @@
           <li class="dropdown-header text-truncate" style="max-width: 16rem;">
             <%= current_user.email_address %>
           </li>
+          <li>
+            <span class="dropdown-item-text small text-body-secondary">
+              Theme: <strong class="text-body"><%= current_user.theme.capitalize %></strong>
+            </span>
+          </li>
           <li><hr class="dropdown-divider"></li>
         <% end %>
+        <li>
+          <%= link_to "Settings", settings_path, class: "dropdown-item" %>
+        </li>
+        <li>
+          <%= link_to "Theme", "#{settings_path}#theme", class: "dropdown-item" %>
+        </li>
+        <li><hr class="dropdown-divider"></li>
         <li>
           <%= button_to "Sign out", session_path, method: :delete,
                         class: "dropdown-item",

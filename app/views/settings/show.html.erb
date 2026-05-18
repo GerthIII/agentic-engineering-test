@@ -1,0 +1,43 @@
+<% content_for :title, "Settings" %>
+
+<h1 class="h4 fw-semibold mb-4">Settings</h1>
+
+<section id="theme" class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-1">Theme</h2>
+    <p class="text-body-secondary small mb-3">
+      Pick a preset. <strong>Auto</strong> follows your operating system.
+    </p>
+    <%= render "theme_picker", current_theme: current_user.theme %>
+  </div>
+</section>
+
+<section id="password-section" class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-1">Password</h2>
+    <p class="text-body-secondary small mb-3">
+      Changing your password signs you out of every other browser.
+    </p>
+    <%= render "password_form" %>
+  </div>
+</section>
+
+<section id="export" class="card mb-4">
+  <div class="card-body">
+    <h2 class="h5 card-title mb-1">Export your notes</h2>
+    <p class="text-body-secondary small mb-3">
+      Download every active and archived note as a JSON file. Trashed notes are excluded.
+    </p>
+    <%= render "export" %>
+  </div>
+</section>
+
+<section id="danger-zone" class="card border-danger mb-4">
+  <div class="card-body">
+    <h2 class="h5 card-title text-danger mb-1">Delete account</h2>
+    <p class="text-body-secondary small mb-3">
+      This permanently deletes your account and every note attached to it. There is no undo.
+    </p>
+    <%= render "destroy_account" %>
+  </div>
+</section>

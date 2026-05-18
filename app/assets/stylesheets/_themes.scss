@@ -1,0 +1,63 @@
+// Custom Bootstrap themes selected via [data-bs-theme="..."] on <html>.
+//
+// `auto`, `light`, and `dark` are handled by Bootstrap defaults (auto is
+// resolved to light or dark at runtime by theme_controller.js). The presets
+// below override Bootstrap's component-level CSS variables — we do NOT
+// redefine --bs-primary directly, as Bootstrap treats it as read-only at
+// runtime in 5.3.
+
+[data-bs-theme="sepia"] {
+  --bs-body-bg: #f5ecd9;
+  --bs-body-color: #4b3a22;
+  --bs-secondary-bg: #ece1c7;
+  --bs-tertiary-bg: #e3d6b8;
+  --bs-border-color: #d6c79f;
+  --bs-emphasis-color: #2c1f08;
+  --bs-link-color: #8a5a2b;
+  --bs-link-hover-color: #5c3a14;
+  --bs-card-bg: #fbf4e2;
+  --bs-card-color: #4b3a22;
+  --bs-card-border-color: #d6c79f;
+}
+
+[data-bs-theme="ocean"] {
+  --bs-body-bg: #0a1929;
+  --bs-body-color: #d6e8fa;
+  --bs-secondary-bg: #102a43;
+  --bs-tertiary-bg: #142e4d;
+  --bs-border-color: #1e3a52;
+  --bs-emphasis-color: #ffffff;
+  --bs-link-color: #66b2ff;
+  --bs-link-hover-color: #99ccff;
+  --bs-card-bg: #102a43;
+  --bs-card-color: #d6e8fa;
+  --bs-card-border-color: #1e3a52;
+}
+
+[data-bs-theme="forest"] {
+  --bs-body-bg: #142319;
+  --bs-body-color: #d7e8d3;
+  --bs-secondary-bg: #1c3325;
+  --bs-tertiary-bg: #244031;
+  --bs-border-color: #305a3d;
+  --bs-emphasis-color: #ffffff;
+  --bs-link-color: #7fc28b;
+  --bs-link-hover-color: #b0dab8;
+  --bs-card-bg: #1c3325;
+  --bs-card-color: #d7e8d3;
+  --bs-card-border-color: #305a3d;
+}
+
+[data-bs-theme="rose"] {
+  --bs-body-bg: #fff1f3;
+  --bs-body-color: #5b1e2e;
+  --bs-secondary-bg: #ffe1e6;
+  --bs-tertiary-bg: #ffd0d8;
+  --bs-border-color: #f3b2bd;
+  --bs-emphasis-color: #3a0010;
+  --bs-link-color: #b03555;
+  --bs-link-hover-color: #7a1c3a;
+  --bs-card-bg: #fff7f9;
+  --bs-card-color: #5b1e2e;
+  --bs-card-border-color: #f3b2bd;
+}

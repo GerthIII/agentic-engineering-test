@@ -23,6 +23,15 @@ Rails.application.routes.draw do
   get "/labels/:name", to: "labels#show", as: :label, constraints: { name: %r{[^/]+} }
   get "/search",       to: "searches#show", as: :search
 
+  resource :settings, only: :show do
+    member do
+      patch :theme
+      patch :password
+      get :export
+      delete :destroy_account
+    end
+  end
+
   namespace :settings do
     resources :labels, only: %i[index update destroy], param: :name,
               constraints: { name: %r{[^/]+} }
