@@ -1,0 +1,33 @@
+<% content_for :title, "Notes" %>
+
+<%= render "composer", note: @new_note %>
+
+<% show_section_headers = @pinned.any? && @unpinned.any? %>
+
+<% if @pinned.any? %>
+  <% if show_section_headers %>
+    <h6 class="text-uppercase text-body-secondary mt-4 mb-2">Pinned</h6>
+  <% end %>
+  <div id="pinned-notes" class="notes-grid">
+    <%= render partial: "note", collection: @pinned, as: :note %>
+  </div>
+<% else %>
+  <div id="pinned-notes" class="notes-grid d-none"></div>
+<% end %>
+
+<% if @unpinned.any? %>
+  <% if show_section_headers %>
+    <h6 class="text-uppercase text-body-secondary mt-4 mb-2">Others</h6>
+  <% end %>
+  <div id="unpinned-notes" class="notes-grid">
+    <%= render partial: "note", collection: @unpinned, as: :note %>
+  </div>
+<% else %>
+  <div id="unpinned-notes" class="notes-grid"<%= " hidden".html_safe if @pinned.any? %>>
+    <% unless @pinned.any? %>
+      <div class="empty-state text-center py-5 text-body-secondary">
+        <p class="mb-0">No notes yet. Use the composer above to write your first one.</p>
+      </div>
+    <% end %>
+  </div>
+<% end %>

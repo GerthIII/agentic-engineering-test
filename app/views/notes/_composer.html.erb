@@ -1,0 +1,25 @@
+<div id="<%= dom_id(note) %>" class="composer card mb-3 shadow-sm">
+  <div class="card-body">
+    <%= form_with model: note, url: notes_path, class: "note-composer-form" do |f| %>
+      <% if note.errors.any? %>
+        <div class="alert alert-danger small mb-2">
+          <%= note.errors.full_messages.to_sentence %>
+        </div>
+      <% end %>
+      <div class="mb-2">
+        <%= f.label :title, "Title", class: "form-label visually-hidden" %>
+        <%= f.text_field :title, class: "form-control border-0 fw-semibold",
+                                 placeholder: "Title" %>
+      </div>
+      <div class="mb-2">
+        <%= f.label :body, "Body", class: "form-label visually-hidden" %>
+        <%= f.text_area :body, class: "form-control border-0",
+                               placeholder: "Take a note…",
+                               rows: 3 %>
+      </div>
+      <div class="d-flex justify-content-end">
+        <%= f.submit "Add note", class: "btn btn-primary btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+</div>

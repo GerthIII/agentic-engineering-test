@@ -1,0 +1,11 @@
+<% if @note.persisted? %>
+  <% target = @note.pinned? ? "pinned-notes" : "unpinned-notes" %>
+  <%= turbo_stream.prepend target, partial: "notes/note", locals: { note: @note } %>
+  <%= turbo_stream.replace "new_note",
+        partial: "notes/composer",
+        locals: { note: current_user.notes.new } %>
+<% else %>
+  <%= turbo_stream.replace "new_note",
+        partial: "notes/composer",
+        locals: { note: @note } %>
+<% end %>

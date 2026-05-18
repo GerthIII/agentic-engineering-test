@@ -6,3 +6,9 @@ import { application } from "./application"
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import MarkdownToolbarController from "./markdown_toolbar_controller"
+application.register("markdown-toolbar", MarkdownToolbarController)
+
+import NoteEditorController from "./note_editor_controller"
+application.register("note-editor", NoteEditorController)

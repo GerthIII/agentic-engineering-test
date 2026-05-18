@@ -1,0 +1,17 @@
+<%= turbo_frame_tag note do %>
+  <article class="note-card card mb-3 shadow-sm" data-test-id="note-card">
+    <%= link_to edit_note_path(note),
+                class: "stretched-link text-reset text-decoration-none",
+                aria: { label: "Edit note" } do %>
+      <span class="visually-hidden">Edit</span>
+    <% end %>
+    <div class="card-body">
+      <% if note.title.present? %>
+        <h2 class="h6 fw-semibold mb-2 note-title"><%= note.title %></h2>
+      <% end %>
+      <% if note.body.present? %>
+        <%= MarkdownRenderer.call(note.body) %>
+      <% end %>
+    </div>
+  </article>
+<% end %>
